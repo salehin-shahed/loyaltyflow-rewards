@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LoyaltyFlow — Loyalty, Referral &amp; Repeat Revenue Studio</title>
+<meta name="description" content="Design a loyalty and referral programme for a small business and see the real economics: points liability, tier mix, repeat-revenue lift, win-back segments and a 12-month projection.">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <p class="eyebrow">LoyaltyFlow · by FlowCraft Agency</p>
+    <h1>Turn one-time customers into <span>regulars</span> — profitably.</h1>
+    <p class="sub">Pick a demo business or type in your own numbers. LoyaltyFlow designs the points,
+      tiers and referral rewards, then shows the honest economics: what the rewards cost,
+      what the extra visits earn, and whether the programme pays for itself.</p>
+    <div class="hero-actions">
+      <button id="copyReportBtn" class="btn primary" type="button">Copy client-ready report</button>
+      <button id="printBtn" class="btn ghost" type="button">Print / save PDF</button>
+      <button id="resetBtn" class="btn ghost" type="button">Reset demo data</button>
+    </div>
+    <p id="toast" class="toast" role="status" aria-live="polite"></p>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="card" aria-labelledby="setupHeading">
+    <h2 id="setupHeading">1 · Your business &amp; programme</h2>
+    <p class="hint">Four fictional demo businesses to start from — every number below is editable and saved in your browser.</p>
+    <div id="presetRow" class="preset-row" role="group" aria-label="Demo businesses"></div>
+    <p id="businessLine" class="business-line"></p>
+
+    <h3>The business today</h3>
+    <div class="grid inputs-grid">
+      <label>Active customers (base)
+        <input id="inBaseCustomers" type="number" min="1" step="10">
+      </label>
+      <label>Average ticket / order ($)
+        <input id="inTicket" type="number" min="1" step="1">
+      </label>
+      <label>Gross margin (% kept after direct costs)
+        <input id="inMargin" type="number" min="1" max="100" step="1">
+      </label>
+      <label>Visits per customer per year
+        <input id="inVisitsPerYear" type="number" min="0.5" step="0.5">
+      </label>
+      <label>Cost to win a new customer — CAC ($)
+        <input id="inCac" type="number" min="0" step="1">
+      </label>
+    </div>
+
+    <h3>The programme you are designing</h3>
+    <div class="grid inputs-grid">
+      <label>Customers who join (% of base)
+        <input id="inEnrolRate" type="number" min="1" max="100" step="1">
+        <input id="inEnrolRateRange" type="range" min="5" max="90" step="1" aria-label="Join rate slider">
+      </label>
+      <label>Extra visit frequency for members (% lift)
+        <input id="inRepeatLift" type="number" min="0" max="100" step="1">
+      </label>
+      <label>Bigger basket for members (% ticket lift)
+        <input id="inTicketLift" type="number" min="0" max="100" step="1">
+      </label>
+      <label>Points earned per $1 spent
+        <input id="inPointsPerDollar" type="number" min="0" step="0.5">
+      </label>
+      <label>Value of 1 point (cents)
+        <input id="inPointValueCents" type="number" min="0" step="0.1">
+      </label>
+      <label>Points actually redeemed (% — rest is breakage)
+        <input id="inRedemptionRate" type="number" min="0" max="100" step="1">
+      </label>
+      <label>Members who refer a friend each year (%)
+        <input id="inReferralRate" type="number" min="0" max="100" step="0.5">
+      </label>
+      <label>Total referral reward per new customer ($)
+        <input id="inReferralReward" type="number" min="0" step="1">
+      </label>
+      <label>Sign-up bonus value per new member ($)
+        <input id="inSignupBonus" type="number" min="0" step="1">
+      </label>
+      <label>Programme running cost ($ / month)
+        <input id="inMonthlyCost" type="number" min="0" step="1">
+      </label>
+    </div>
+  </section>
+
+  <section class="card" aria-labelledby="forecastHeading">
+    <h2 id="forecastHeading">2 · Does it pay? The annual economics</h2>
+    <div class="score-row">
+      <div class="score-box">
+        <div id="healthScore" class="score-num">–</div>
+        <div class="score-label">Programme health / 100</div>
+        <div id="healthVerdict" class="score-verdict"></div>
+      </div>
+      <div id="kpiGrid" class="grid kpi-grid"></div>
+    </div>
+    <p id="scoreExplain" class="hint"></p>
+    <h3>Where the money flows (steady year, after launch)</h3>
+    <div id="flowList" class="flow"></div>
+    <p id="liabilityLine" class="callout"></p>
+  </section>
+
+  <section class="card" aria-labelledby="scenarioHeading">
+    <h2 id="scenarioHeading">3 · Conservative / expected / optimistic &amp; the first 12 months</h2>
+    <p class="hint">Conservative = fewer join, smaller lift, fewer referrals. Optimistic = the programme
+      catches on. If even the conservative case profits, the design is sturdy.</p>
+    <div class="table-scroll"><table id="scenarioTable" class="table"></table></div>
+    <h3>Launch year, month by month</h3>
+    <p class="hint">Members join gradually over about six months and sign-up bonuses are paid as they join,
+      so the early months are the leanest. Bars = monthly net, line = cumulative net.</p>
+    <canvas id="projectionChart" width="860" height="300" aria-label="Chart of monthly and cumulative programme net profit over the first 12 months"></canvas>
+    <p id="projectionLine" class="hint"></p>
+  </section>
+
+  <section class="card" aria-labelledby="tierHeading">
+    <h2 id="tierHeading">4 · Tiers — Bronze, Silver, Gold</h2>
+    <p class="hint">Set the yearly spend that unlocks Silver and Gold. LoyaltyFlow estimates how many members
+      land in each tier and prices the faster points earning into the economics above.</p>
+    <div class="grid inputs-grid">
+      <label>Silver from ($ spent / year)
+        <input id="inSilverAt" type="number" min="0" step="10">
+      </label>
+      <label>Gold from ($ spent / year)
+        <input id="inGoldAt" type="number" min="0" step="10">
+      </label>
+    </div>
+    <div id="tierCards" class="grid tier-grid"></div>
+    <p id="journeyLine" class="callout"></p>
+  </section>
+
+  <section class="card" aria-labelledby="winbackHeading">
+    <h2 id="winbackHeading">5 · Win-back &amp; VIP messages</h2>
+    <p class="hint">Members below are sorted by how overdue they are against their normal visit rhythm.
+      Pick a segment and a channel — the message is written for you, ready to copy.</p>
+    <div id="segmentCards" class="grid tier-grid"></div>
+    <div class="grid inputs-grid">
+      <label>Segment
+        <select id="segmentSelect"></select>
+      </label>
+      <label>Channel
+        <select id="channelSelect">
+          <option value="whatsapp">WhatsApp</option>
+          <option value="sms">SMS</option>
+          <option value="email">Email</option>
+        </select>
+      </label>
+    </div>
+    <div id="messageBox" class="message-box" aria-live="polite"></div>
+    <div class="hero-actions">
+      <button id="copyMessageBtn" class="btn ghost dark" type="button">Copy message</button>
+    </div>
+  </section>
+
+  <section class="card" aria-labelledby="memberHeading">
+    <h2 id="memberHeading">6 · Members</h2>
+    <p class="hint">A working member list for the demo business. Record a visit to earn points,
+      redeem 1,000 points when the balance allows, or add your own member.</p>
+    <div id="memberTotals" class="grid kpi-grid"></div>
+    <div class="grid inputs-grid">
+      <label>Search members
+        <input id="memberSearch" type="search" placeholder="Type a name…">
+      </label>
+      <label>Tier
+        <select id="tierFilter">
+          <option value="all">All tiers</option>
+          <option value="bronze">Bronze</option>
+          <option value="silver">Silver</option>
+          <option value="gold">Gold</option>
+        </select>
+      </label>
+      <label>Status
+        <select id="statusFilter">
+          <option value="all">All statuses</option>
+          <option value="vip">VIP</option>
+          <option value="active">Active</option>
+          <option value="atrisk">At risk</option>
+          <option value="lapsed">Lapsed</option>
+        </select>
+      </label>
+    </div>
+    <div class="table-scroll"><table id="memberTable" class="table"></table></div>
+    <form id="memberForm" class="grid inputs-grid">
+      <label>New member name <input id="mfName" type="text" required maxlength="60" placeholder="e.g. Jordan Ellis"></label>
+      <label>Visits in last 12 months <input id="mfVisits" type="number" min="0" step="1" required></label>
+      <label>Spend in last 12 months ($) <input id="mfSpend" type="number" min="0" step="1" required></label>
+      <label>Points balance <input id="mfPoints" type="number" min="0" step="10" required></label>
+      <label>Days since last visit <input id="mfLastDays" type="number" min="0" step="1" required></label>
+      <div class="form-action"><button class="btn primary" type="submit">Add member</button></div>
+    </form>
+    <div class="hero-actions">
+      <button id="csvBtn" class="btn ghost dark" type="button">Export members CSV</button>
+    </div>
+  </section>
+
+  <section class="card" aria-labelledby="goalHeading">
+    <h2 id="goalHeading">7 · Work backwards from a goal — and what to do next</h2>
+    <div class="goal-row">
+      <label>Extra annual profit wanted ($)
+        <input id="inTarget" type="number" min="0" step="500">
+      </label>
+      <div id="goalResult" class="goal-result"></div>
+    </div>
+    <ol id="adviceList" class="advice"></ol>
+    <p class="hint">Estimates only — real results depend on the offer, staff enthusiasm at the till,
+      and how often you remind members. Use LoyaltyFlow to design a programme whose rewards you can
+      afford, then judge it monthly on member visits, redemption and referrals.</p>
+  </section>
+</main>
+
+<footer class="wrap footer">
+  <p>LoyaltyFlow — built by <a href="https://flowcraftagency.webflow.io/">FlowCraft Agency</a> (Salehin Shahed).
+     Pure HTML, CSS and JavaScript. No server, no tracking — your numbers never leave this browser.</p>
+</footer>
+
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
